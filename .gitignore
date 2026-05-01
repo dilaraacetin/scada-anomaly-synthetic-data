@@ -1,0 +1,111 @@
+# =====================================================
+# Python
+# =====================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# =====================================================
+# Virtual Environments
+# =====================================================
+venv/
+env/
+ENV/
+.venv/
+.env/
+
+# =====================================================
+# Jupyter
+# =====================================================
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+*.ipynb_checkpoints
+
+# =====================================================
+# IDE
+# =====================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# =====================================================
+# Testing
+# =====================================================
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+.hypothesis/
+
+# =====================================================
+# Type Checking
+# =====================================================
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# =====================================================
+# Linting
+# =====================================================
+.ruff_cache/
+
+# =====================================================
+# Project Specific
+# =====================================================
+# Üretilen veri (büyük dosyalar, git'te tutma)
+data/generated/pcaps/*.pcap
+data/generated/syslog/*.json
+data/generated/labels/*.csv
+data/generated/labels/*.parquet
+
+# Ama klasör yapısını koru
+!data/generated/pcaps/.gitkeep
+!data/generated/syslog/.gitkeep
+!data/generated/labels/.gitkeep
+
+# Profilleme çıktıları (büyük olabilir)
+data/profiles/*.json
+!data/profiles/.gitkeep
+
+# Real samples (kişisel/lab verisi - ayrı yerde tutmak güvenlik için iyi)
+data/real_samples/*.json
+data/real_samples/*.pcap
+!data/real_samples/.gitkeep
+
+# Logs
+*.log
+logs/
+
+# Geçici dosyalar
+*.tmp
+*.bak
+*.orig
+
+# OS
+Thumbs.db
+desktop.ini

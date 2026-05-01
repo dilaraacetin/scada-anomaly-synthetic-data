@@ -1,0 +1,99 @@
+[project]
+name = "synthetic-log-generator"
+version = "0.1.0"
+description = "Scenario-Based Hybrid Synthetic Log Generation for SCADA/ICS Anomaly Detection"
+requires-python = ">=3.10"
+authors = [
+    {name = "Kişi A"},
+    {name = "Kişi B"}
+]
+
+# =====================================================
+# Black - Code Formatter
+# =====================================================
+[tool.black]
+line-length = 100
+target-version = ['py310']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  | \.venv
+  | venv
+  | build
+  | dist
+  | data/generated
+)/
+'''
+
+# =====================================================
+# Ruff - Linter
+# =====================================================
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = [
+    ".venv",
+    "venv",
+    "build",
+    "dist",
+    "data/generated",
+    "notebooks",  # notebook'ları lint etme
+]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort (import sorting)
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "UP",  # pyupgrade
+    "N",   # pep8-naming
+]
+ignore = [
+    "E501",  # line too long (black handles this)
+    "B008",  # function call in default argument (FastAPI patterns)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]  # unused imports allowed in __init__
+"tests/*" = ["S101"]  # assert allowed in tests
+
+# =====================================================
+# Pytest
+# =====================================================
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
+addopts = [
+    "-v",
+    "--tb=short",
+    "--strict-markers",
+]
+markers = [
+    "slow: yavaş testler (integration test'leri)",
+    "protocol: protokol testleri",
+    "scenario: senaryo testleri",
+]
+
+# =====================================================
+# Coverage
+# =====================================================
+[tool.coverage.run]
+source = ["src"]
+omit = [
+    "*/tests/*",
+    "*/__init__.py",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+]
